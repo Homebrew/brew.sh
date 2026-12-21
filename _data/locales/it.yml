@@ -1,24 +1,24 @@
 ---
 it:
   locale_name: Italiano
-  subtitle: The Package Manager for Everywhere
+  subtitle: Il Package Manager per tutte le Piattaforme
   pagecontent:
     search: Cerca
     language: Lingua
-    question: "\U0001F527 What Does Homebrew Do?"
-    what: Homebrew installs <a href="https://formulae.brew.sh/formula/" title="List
-      of Homebrew packages">the command-line tools and applications you need</a> across
-      macOS, Linux and WSL.
-    how: 'Homebrew won’t install files outside its <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">prefix</a>.
-      It installs each package into its own <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">keg</a>
-      inside the <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Cellar</a>,
-      then symlinks its files into the prefix, the path where Homebrew is installed:
-      <code>/opt/homebrew</code> on Apple Silicon, <code>/home/linuxbrew/.linuxbrew</code>
-      on Linux/WSL and <code>/usr/local</code> on macOS Intel.'
+    question: "\U0001F527 Cosa fa Homebrew?"
+    what: Homebrew installa <a href="https://formulae.brew.sh/formula/" title="Lista
+      dei pacchetti Homebrew">gli strumenti command-line e le applicazioni di cui hai bisogno</a> su
+      macOS, Linux e WSL.
+    how: 'Homebrew non installerà file fuori dal suo <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">prefisso</a>.
+      Installa ogni pacchetto nel suo <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">keg</a>
+      dentro la <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Cellar</a>,
+      quindi crea dei symlink ai suoi file all'interno del prefisso, il percorso dove Homebrew è installato:
+      <code>/opt/homebrew</code> su Apple Silicon, <code>/home/linuxbrew/.linuxbrew</code>
+      su Linux/WSL e <code>/usr/local</code> su macOS Intel.'
     prefix: Homebrew non installerà file all’infuori del suo percorso e puoi installare
       Homebrew ovunque tu voglia.
-    createpackages: Homebrew packages are <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">formulae
-      and casks</a>.
+    createpackages: I pacchetti Homebrew sono <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">formule
+      e cask</a>.
     hack: Si basa tutto su Git e Ruby, quindi sentiti libero di sperimentare col codice,
       sapendo che potrai facilmente fare il revert delle tue modifiche ed il merge
       con gli aggiornamenti upstream.
@@ -30,99 +30,98 @@ it:
       installa app per macOS, font e plugin ed altri software non-open source.
     caskcreate: Creare una cask è semplice come creare una formula.
     install:
-      install: "\U0001F680 Install Homebrew"
-      paste: Paste that in the macOS Terminal, a Linux shell or WSL.
-      what: The script explains what it will do and then pauses before it does it.
-        Read about other <a href="https://docs.brew.sh/Installation">installation
-        options</a>.
-      pkginstaller: If you're on macOS, try our <code>.pkg</code> installer for interactive
-        or unattended MDM installs.
-      githubrelease: Download it from <a href="https://github.com/Homebrew/brew/releases/latest">Homebrew's
-        latest GitHub release</a>.
-      supported: Homebrew <a href="https://docs.brew.sh/Support-Tiers">supports</a>
-        macOS (__MACOS_MINIMUM__ and newer), Linux and Windows Subsystem for Linux (WSL).
+      install: "\U0001F680 Installa Homebrew"
+      paste: Copia questo nel Terminale macOS, una shell Linux o WSL.
+      what: Lo script spiega quello che farà e poi si ferma prima di farlo.
+        Leggi altre <a href="https://docs.brew.sh/Installation">opzioni di
+        installazioni</a>.
+      pkginstaller: Se sei su macOS, prova il nostro installatore <code>.pkg</code> per installazioni
+        interattive o installazioni MDM automatiche.
+      githubrelease: Scaricalo dall'<a href="https://github.com/Homebrew/brew/releases/latest">ultima release
+        di Homebrew su GitHub</a>.
+      supported: Homebrew <a href="https://docs.brew.sh/Support-Tiers">supporta</a>
+        macOS (__MACOS_MINIMUM__ e più recenti), Linux e Windows Subsystem for Linux (WSL).
     doc:
-      man: Read the Homebrew manual with <a href="https://docs.brew.sh/Manpage"><code>man
+      man: Leggi il manuale di Homebrew con <a href="https://docs.brew.sh/Manpage"><code>man
         brew</code></a>.
       further: Ulteriore documentazione
-      donate: "\U0001F4B8 Donate to Homebrew"
+      donate: "\U0001F4B8 Dona a Homebrew"
       blog: Blog di Homebrew
-      blog_latest_post: Latest post
-      community: Get Help
+      blog_latest_post: Ultimo post
+      community: Ottieni Aiuto
       formulae: Pacchetti Homebrew
       analytics: Dati analitici
-      resources: "\U0001F4DA Homebrew Resources"
-      documentation: Documentation
-      further_summary: Read <a href="https://docs.brew.sh/Installation">installation</a>,
-        <a href="https://docs.brew.sh/Troubleshooting">troubleshooting</a>, <a href="https://github.com/Homebrew/brew/blob/HEAD/docs/How-To-Open-a-Homebrew-Pull-Request.md">contribution</a>
-        and <a href="https://docs.brew.sh/Formula-Cookbook">development</a> guides,
-        including the <a href="https://docs.brew.sh/FAQ">FAQ (Frequently Asked Questions)</a>
-        on <a href="https://docs.brew.sh/">docs.brew.sh</a>.
-      donate_summary: Homebrew is a non-profit project run entirely by volunteers,
-        not employees. We need your funds to pay for software, hardware and hosting
-        around continuous integration and future improvements to the project. Every
-        donation will be spent on making Homebrew better for our users. Please consider
-        a regular donation through <a href="https://github.com/sponsors/Homebrew">GitHub
+      resources: "\U0001F4DA Risorse di Homebrew"
+      documentation: Documentazione
+      further_summary: Leggi le guide su <a href="https://docs.brew.sh/Installation">installzione</a>,
+        <a href="https://docs.brew.sh/Troubleshooting">troubleshooting</a>, <a href="https://github.com/Homebrew/brew/blob/HEAD/docs/How-To-Open-a-Homebrew-Pull-Request.md">contribuzioni</a>
+        e <a href="https://docs.brew.sh/Formula-Cookbook">sviluppo</a>,
+        incluse le <a href="https://docs.brew.sh/FAQ">FAQ (Frequently Asked Questions)</a>
+        su <a href="https://docs.brew.sh/">docs.brew.sh</a>.
+      donate_summary: Homebrew è un progetto non-profit gestito interamente da volontari,
+        non impiegati. Abbiamo bisogno delle tue donazioni per pagare software, hardware e hosting
+        per continuous integration e futuri miglioramenti al progetto. Ogni
+        donazione sarà spesa per rendere Homebrew migliore per i nostri utenti. Perfavore, prendi in cosiderazione
+        una donazione regolare su <a href="https://github.com/sponsors/Homebrew">GitHub
         Sponsors</a>, <a href="https://opencollective.com/homebrew">Open Collective</a>
-        or <a href="https://www.patreon.com/homebrew">Patreon</a>. Homebrew is fiscally
-        hosted by the <a href="https://opencollective.com/opensource">Open Source
+        o <a href="https://www.patreon.com/homebrew">Patreon</a>. Homebrew è ospitato
+        dal punto di vista finanziario da <a href="https://opencollective.com/opensource">Open Source
         Collective</a>.
-      blog_summary: Read the <a href="/blog/">Homebrew Blog</a> for release notes,
-        project updates and announcements.
-      community_summary: Have a question or need help choosing where to report a problem?
-        Start with Homebrew's <a href="https://github.com/orgs/Homebrew/discussions">discussions</a>
-        or <a href="https://github.com/Homebrew/brew/issues/new/choose">new issue
-        form</a>.
+      blog_summary: Leggi il <a href="/blog/">Blog di Homebrew</a> per note di rilascio,
+        aggiornamenti sul progetto e annunci.
+      community_summary: Hai una domanda o hai bisogno di aiuto per scegliere dove segnalare un problema?
+        Inizia con le <a href="https://github.com/orgs/Homebrew/discussions">discussioni</a> di Homebrew
+        o <a href="https://github.com/Homebrew/brew/issues/new/choose">il form per una nuova issue</a>.
       social: Social
-      social_summary: "Follow Homebrew on <a href=\"https://fosstodon.org/@homebrew\">Mastodon</a>,
-        <a href=\"https://bsky.app/profile/brew.sh\">Bluesky</a> or <a href=\"https://x.com/MacHomebrew\">\U0001D54F
-        (Twitter)</a> or subscribe to the <a href=\"https://buttondown.email/homebrew\">newsletter</a>."
-      formulae_summary: Find <a href="https://formulae.brew.sh/formula/">formulae</a>,
-        <a href="https://formulae.brew.sh/cask/">casks</a>, dependencies, versions
-        and package metadata on <a href="https://formulae.brew.sh/">formulae.brew.sh</a>.
-      analytics_summary: View anonymised install, build and operating system usage
-        data at <a href="https://formulae.brew.sh/analytics/">formulae.brew.sh/analytics</a>.
-        Read how Homebrew uses <a href="https://docs.brew.sh/Analytics">Anonymous
-        Analytics</a>.
+      social_summary: "Segui Homebrew su <a href=\"https://fosstodon.org/@homebrew\">Mastodon</a>,
+        <a href=\"https://bsky.app/profile/brew.sh\">Bluesky</a> o <a href=\"https://x.com/MacHomebrew\">\U0001D54F
+        (Twitter)</a> o sottoscriviti alla <a href=\"https://buttondown.email/homebrew\">newsletter</a>."
+      formulae_summary: Trova <a href="https://formulae.brew.sh/formula/">formule</a>,
+        <a href="https://formulae.brew.sh/cask/">cask</a>, dipendenze, versioni
+        e metadata dei pacchetti su <a href="https://formulae.brew.sh/">formulae.brew.sh</a>.
+      analytics_summary: Visualizza i dati anonimizzati relativi alle installazioni, alle build e all'utilizzo del sistema operativo
+        su <a href="https://formulae.brew.sh/analytics/">formulae.brew.sh/analytics</a>.
+        Leggi come Homebrew usa le <a href="https://docs.brew.sh/Analytics">Analitiche
+        Anonime</a>.
     foot:
-      code: Homebrew was originally created by <a href="https://mxcl.dev/">Max Howell</a>.
-      page: Website by <a href="https://mikemcquaid.com">Mike McQuaid</a>, <a href="https://exomel.com/">Rémi
-        Prévost</a> and <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>.
+      code: Homebrew è stato creato originariamente da <a href="https://mxcl.dev/">Max Howell</a>.
+      page: Sito web creato da <a href="https://mikemcquaid.com">Mike McQuaid</a>, <a href="https://exomel.com/">Rémi
+        Prévost</a> e <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>.
       translation: Traduzione di Mattia Asti, Checkm8ra1n e <a href="https://fpseverino.com/">Francesco
         Paolo Severino</a>.
-      maintainers: Homebrew is run by the volunteer Homebrew maintainers and contributors.
-    formulae_title: "\U0001F4E6 Homebrew Packages"
-    formulae: <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Formulae</a>
-      are package definitions that build command-line tools, libraries and services
-      from upstream source code.
-    formulae_help: Formulae in <a href="https://github.com/Homebrew/homebrew-core">homebrew/core</a>
-      require human review before they are accepted, changed or updated and must be
-      open source software with a <a href="https://wiki.debian.org/DFSGLicenses">Debian
-      Free Software Guidelines</a>-compatible licence (see the requirements in <a
-      href="https://docs.brew.sh/Acceptable-Formulae">Acceptable Formulae</a>). They
-      are maintained by Homebrew's maintainers and contributors. Create formulae with
-      help from the <a href="https://docs.brew.sh/Formula-Cookbook">Formula Cookbook</a>.
-    casks: <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Casks</a>
-      are package definitions that install upstream pre-built binaries such as applications,
-      fonts and plugins.
-    casks_help: Some casks <a href="https://docs.brew.sh/Cask-Cookbook#optional-stanzas">auto-update</a>
-      outside Homebrew, so use <code>brew upgrade --greedy</code> if you want Homebrew
-      to update them too. Casks in <a href="https://github.com/Homebrew/homebrew-cask">homebrew/cask</a>
-      require human review before they are accepted, changed or updated and must meet
-      the requirements in <a href="https://docs.brew.sh/Acceptable-Casks">Acceptable
-      Casks</a>. They are maintained by Homebrew's maintainers and contributors. Create
-      casks with help from the <a href="https://docs.brew.sh/Cask-Cookbook">Cask Cookbook</a>.
-    taps: Other package repositories are called <a href="https://docs.brew.sh/Taps">taps</a>;
-      they let anyone maintain their own formulae and casks outside the officially
-      supported repositories. Read how <a href="https://docs.brew.sh/Tap-Trust">tap
-      trust</a> works before using non-official taps, then learn how to <a href="https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap">create
-      and maintain a tap</a>.
+      maintainers: Homebrew è gestito dai mantenitori e contributori volontari di Homebrew.
+    formulae_title: "\U0001F4E6 Pacchetti Homebrew"
+    formulae: Le <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Formule</a>
+      sono definizioni di pacchetti che costruiscono strumenti command-line, librerie e servizi
+      da codice sorgente upstream.
+    formulae_help: Le Formule in <a href="https://github.com/Homebrew/homebrew-core">homebrew/core</a>
+      richiedono revisioni umane prima di essere accettate, cambiate o aggiornate e devono essere
+      software open source con una licenza compatibile con le <a href="https://wiki.debian.org/DFSGLicenses">linee guida
+      Debian Free Software</a> (leggi i requisiti delle <a
+      href="https://docs.brew.sh/Acceptable-Formulae">Formule Accettabili</a>). Sono
+      mantenute dai mantenitori e contributori di Homebrew. Crea formule con
+      l'aiuto del <a href="https://docs.brew.sh/Formula-Cookbook">Formula Cookbook</a>.
+    casks: I <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Cask</a>
+      sono definizioni di pacchetti che installano upstream binary precostruite come applicazioni,
+      font and plugin.
+    casks_help: Alcune cask <a href="https://docs.brew.sh/Cask-Cookbook#optional-stanzas">si aggiornano automaticamente</a>
+      fuori da Homebrew, quindi usa <code>brew upgrade --greedy</code> se vuoi che Homebrew
+      aggiorni pure loro. Le Cask in <a href="https://github.com/Homebrew/homebrew-cask">homebrew/cask</a>
+      richiedono revisioni umane prima di essere accettate, cambiate o aggiornate e devono rispettare
+      i requisiti delle <a href="https://docs.brew.sh/Acceptable-Casks">Cask
+      Accettabili</a>. Sono mantenute dai mantenitori e contributori di Homebrew. Crea
+      cask con l'aiuto del <a href="https://docs.brew.sh/Cask-Cookbook">Cask Cookbook</a>.
+    taps: Altre repository di pacchetti sono chiamate <a href="https://docs.brew.sh/Taps">tap</a>;
+      permettono a chiunque di mantenere le loro formule e cask fuori dalla repository
+      ufficiale. Leggi come funziona la <a href="https://docs.brew.sh/Tap-Trust">fiducia
+      delle tap</a> prima di usare tap non ufficiali, poi impara come <a href="https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap">creare
+      e mantenere una tap</a>.
     bundle_title: "\U0001F4CB Homebrew Bundle"
     bundle: '<a href="https://docs.brew.sh/Brew-Bundle-and-Brewfile">Homebrew Bundle</a>
-      is declarative: it uses a <code>Brewfile</code> to describe the state you want.
-      Run <code>brew bundle</code> to install missing dependencies, update outdated
-      ones and keep project or machine setup repeatable.'
-    bundle_types: Homebrew Bundle supports formulae, casks, taps, Mac App Store apps,
-      WinGet packages on WSL, VSCode extensions, Go packages, Cargo packages, uv tools,
-      Flatpak packages, krew kubectl plugins and starting background services with
+      è dichiarativo: usa un <code>Brewfile</code> per descrivere lo stato che vuoi.
+      Esegui <code>brew bundle</code> per installare dipendenze mancanti, aggiornare quelle
+      obsolete e mantenere il setup del progetto o della macchina ripetibile.'
+    bundle_types: Homebrew Bundle supporta formule, cask, tap, app del Mac App Store,
+      pacchetti di WinGet su WSL, estensioni VSCode, pacchetti Go, pacchetti Cargo, strumenti uv,
+      pacchetti Flatpak, plugin krew kubectl e l'avvio di servizi background con
       <code>brew services</code>.
