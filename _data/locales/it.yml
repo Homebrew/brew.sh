@@ -34,7 +34,7 @@ it:
       paste: Incolla questo nel Terminale macOS, una shell Linux o WSL.
       what: Lo script spiega quello che farà e poi si ferma prima di farlo.
         Leggi altre <a href="https://docs.brew.sh/Installation">opzioni di
-        installazioni</a>.
+        installazione</a>.
       pkginstaller: Se sei su macOS, prova il nostro installatore <code>.pkg</code> per installazioni
         interattive o installazioni MDM automatiche.
       githubrelease: Scaricalo dall'<a href="https://github.com/Homebrew/brew/releases/latest">ultima release
@@ -53,7 +53,7 @@ it:
       analytics: Dati analitici
       resources: "\U0001F4DA Risorse di Homebrew"
       documentation: Documentazione
-      further_summary: Leggi le guide su <a href="https://docs.brew.sh/Installation">installzione</a>,
+      further_summary: Leggi le guide su <a href="https://docs.brew.sh/Installation">installazione</a>,
         <a href="https://docs.brew.sh/Troubleshooting">troubleshooting</a>, <a href="https://github.com/Homebrew/brew/blob/HEAD/docs/How-To-Open-a-Homebrew-Pull-Request.md">contribuzioni</a>
         e <a href="https://docs.brew.sh/Formula-Cookbook">sviluppo</a>,
         incluse le <a href="https://docs.brew.sh/FAQ">FAQ (Frequently Asked Questions)</a>
@@ -61,7 +61,7 @@ it:
       donate_summary: Homebrew è un progetto non-profit gestito interamente da volontari,
         non impiegati. Abbiamo bisogno delle tue donazioni per pagare software, hardware e hosting
         per continuous integration e futuri miglioramenti al progetto. Ogni
-        donazione sarà spesa per rendere Homebrew migliore per i nostri utenti. Perfavore, prendi in cosiderazione
+        donazione sarà spesa per rendere Homebrew migliore per i nostri utenti. Per favore, prendi in considerazione
         una donazione regolare su <a href="https://github.com/sponsors/Homebrew">GitHub
         Sponsors</a>, <a href="https://opencollective.com/homebrew">Open Collective</a>
         o <a href="https://www.patreon.com/homebrew">Patreon</a>. Homebrew è ospitato
@@ -103,7 +103,7 @@ it:
       l'aiuto del <a href="https://docs.brew.sh/Formula-Cookbook">Formula Cookbook</a>.
     casks: I <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Cask</a>
       sono definizioni di pacchetti che installano upstream binary precostruite come applicazioni,
-      font and plugin.
+      font e plugin.
     casks_help: Alcune cask <a href="https://docs.brew.sh/Cask-Cookbook#optional-stanzas">si aggiornano automaticamente</a>
       fuori da Homebrew, quindi usa <code>brew upgrade --greedy</code> se vuoi che Homebrew
       aggiorni pure loro. Le Cask in <a href="https://github.com/Homebrew/homebrew-cask">homebrew/cask</a>
