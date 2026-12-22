@@ -12,7 +12,7 @@ it:
     how: 'Homebrew non installerà file fuori dal suo <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">prefisso</a>.
       Installa ogni pacchetto nel suo <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">keg</a>
       dentro la <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Cellar</a>,
-      quindi crea dei symlink ai suoi file all'interno del prefisso, il percorso dove Homebrew è installato:
+      quindi crea dei symlink ai suoi file all''interno del prefisso, il percorso dove Homebrew è installato:
       <code>/opt/homebrew</code> su Apple Silicon, <code>/home/linuxbrew/.linuxbrew</code>
       su Linux/WSL e <code>/usr/local</code> su macOS Intel.'
     prefix: Homebrew non installerà file all’infuori del suo percorso e puoi installare
@@ -31,7 +31,7 @@ it:
     caskcreate: Creare una cask è semplice come creare una formula.
     install:
       install: "\U0001F680 Installa Homebrew"
-      paste: Copia questo nel Terminale macOS, una shell Linux o WSL.
+      paste: Incolla questo nel Terminale macOS, una shell Linux o WSL.
       what: Lo script spiega quello che farà e poi si ferma prima di farlo.
         Leggi altre <a href="https://docs.brew.sh/Installation">opzioni di
         installazioni</a>.
