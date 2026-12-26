@@ -1241,8 +1241,15 @@ button::-moz-focus-inner {
 .icon-heading {
   align-items: center;
   display: flex;
+  font-size: clamp(3rem, 5vw, 4.4rem);
   gap: 0.4em;
   justify-content: center;
+  margin-bottom: 0.15em;
+
+  h2 {
+    font-size: inherit;
+    margin: 0;
+  }
 }
 
 .heading-icon {
