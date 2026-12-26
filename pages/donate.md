@@ -6,7 +6,7 @@ permalink: /donate/
 ---
 
 <article id="post">
-  <h2>💸 Donate</h2>
+  <h2 class="icon-heading">{% include heading-icon.html name="heart" -%}<span>Donate</span></h2>
   <div class="postcontent singlepostcontent">
     {% include donate.html -%}
   </div>

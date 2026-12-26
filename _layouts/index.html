@@ -2,40 +2,46 @@
 layout: base
 ---
 {% assign t = site.data.locales[page.lang][page.lang] -%}
-<div id="information">
-  <ul>
-    <li>
-      <section class="group row">
-        <h2 id="install">{{ t.pagecontent.install.install }}</h2>
-        <br>
-        <div class="copyable install-command">
+<section class="hero">
+  <div class="hero-intro">
+    {% assign latest_post = site.posts.first -%}
+    {% if latest_post -%}
+      <a class="hero-badge" href="{{ latest_post.url | relative_url }}">{% include icon.html name="megaphone" -%}<span>{{ t.pagecontent.doc.blog_latest_post }}: Homebrew {{ latest_post.title }}</span></a>
+    {% endif -%}
+    <h1>{{ t.subtitle }}</h1>
+    <p class="hero-lead">{{ t.pagecontent.what }}</p>
+    <h2 class="hidden-visually" id="install">{{ t.pagecontent.install.install | remove: "🚀" | strip }}</h2>
+    <div class="copyable install-command">
 {% highlight bash -%}
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 {%- endhighlight %}
-        </div>
-        <br>
-        <br>
-        <div class="col-1">
-          <p>{{ t.pagecontent.install.paste }} {{ t.pagecontent.install.what }}</p>
-        </div>
-        <div class="col-2">
-          <p>{{ t.pagecontent.install.pkginstaller }} {{ t.pagecontent.install.githubrelease }}</p>
-        </div>
-      </section>
-    </li>
-
+    </div>
+    <p class="hero-note">{{ t.pagecontent.install.paste }} {{ t.pagecontent.install.what }}</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="https://github.com/Homebrew/brew/releases/latest">{% include icon.html name="download" -%}<span>macOS .pkg</span></a>
+      <a class="btn btn-secondary" href="https://formulae.brew.sh/"><span>{{ t.pagecontent.doc.formulae }}</span>{% include icon.html name="arrow" -%}</a>
+    </div>
+  </div>
+  <div class="hero-demo">
+    <img class="hero-mug" src="{{ "/assets/img/homebrew.svg" | relative_url }}" alt="">
+    <img class="hero-terminal" src="{{ "/assets/img/brew-install.gif" | relative_url }}" alt="Homebrew install command running in a terminal" decoding="async">
+  </div>
+  <div class="hero-strip">
+    <p>{{ t.pagecontent.install.supported | replace: "__MACOS_MINIMUM__", site.data.macos.oldest_supported }}</p>
+    <p>{{ t.pagecontent.install.pkginstaller }} {{ t.pagecontent.install.githubrelease }}</p>
+  </div>
+</section>
+<div id="information">
+  <ul>
     <li>
-      <section class="group row">
-       <h2 id="question">{{ t.pagecontent.question }}</h2>
-       <br>
-        <div class="col-1">
-          <p>{{ t.pagecontent.what }}</p>
-          <figure class="install-demo">
-            <img src="{{ "/assets/img/brew-install.gif" | relative_url }}" alt="Homebrew install command running in a terminal" decoding="async">
-          </figure>
-        </div>
-        <div class="col-2 example-panel">
+      <section class="bento">
+        <h2 id="question">{% include heading-icon.html name="wrench" -%}<span>{{ t.pagecontent.question | remove: "🔧" | strip }}</span></h2>
+        <div class="tile tile-6 tile-foam">
           <p>{{ t.pagecontent.how }}</p>
+          {% include art.html name="cellar" -%}
+        </div>
+        <div class="tile tile-6 tile-terminal">
+          <div class="tile-code">
 {% highlight bash -%}
 $ brew install ffmpeg firefox
 $ find $(brew --cellar)/ffmpeg
@@ -48,20 +54,21 @@ $ find $(brew --caskroom)/firefox
 $ ls /Applications
 Firefox.app
 {%- endhighlight %}
+          </div>
         </div>
       </section>
     </li>
 
     <li>
-      <div class="group row">
-        <h2 id="homebrew-formulae">{{ t.pagecontent.formulae_title }}</h2>
-        <div class="col-1 package-copy">
-          <p>{{ t.pagecontent.createpackages }}</p>
+      <section class="bento">
+        <h2 id="homebrew-formulae">{% include heading-icon.html name="box" -%}<span>{{ t.pagecontent.formulae_title | remove: "📦" | strip }}</span></h2>
+        <div class="tile tile-6 tile-package tile-ale">
           <p>{{ t.pagecontent.formulae }}</p>
           <p>{{ t.pagecontent.formulae_help }}</p>
-          <p>{{ t.pagecontent.taps }}</p>
-        </div>
-        <div class="col-2">
+          <div class="btn-group">
+            <a class="btn btn-secondary" href="https://docs.brew.sh/Formula-Cookbook">{% include icon.html name="book" -%}<span>Formula Cookbook</span></a>
+          </div>
+          <div class="tile-code">
 {% highlight bash -%}
 $ brew create https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz
 Created .../homebrew-core/Formula/ffmpeg.rb
@@ -80,17 +87,15 @@ class Ffmpeg < Formula
   end
 end
 {%- endhighlight %}
+          </div>
         </div>
-      </div>
-    </li>
-
-    <li>
-      <div class="group row">
-        <div class="col-1 package-copy">
+        <div class="tile tile-6 tile-package tile-foam">
           <p>{{ t.pagecontent.casks }}</p>
           <p>{{ t.pagecontent.casks_help }}</p>
-        </div>
-        <div class="col-2">
+          <div class="btn-group">
+            <a class="btn btn-secondary" href="https://docs.brew.sh/Cask-Cookbook">{% include icon.html name="book" -%}<span>Cask Cookbook</span></a>
+          </div>
+          <div class="tile-code">
 {% highlight bash -%}
 $ brew create --cask https://download-installer.cdn.mozilla.net/pub/firefox/releases/151.0.3/mac/en-US/Firefox%20151.0.3.dmg
 Created .../homebrew-cask/Casks/firefox.rb
@@ -106,18 +111,32 @@ cask "firefox" do
   homepage "https://www.mozilla.org/firefox/"
 end
 {%- endhighlight %}
+          </div>
         </div>
-      </div>
+        <div class="tile tile-12 tile-inline">
+          {% include art.html name="taps" -%}
+          <div>
+            <p>{{ t.pagecontent.createpackages }}</p>
+            <p>{{ t.pagecontent.taps }}</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="https://formulae.brew.sh/">{% include icon.html name="package" -%}<span>{{ t.pagecontent.doc.formulae }}</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
     </li>
 
     <li>
-      <section class="group row">
-        <h2 id="homebrew-bundle">{{ t.pagecontent.bundle_title }}</h2>
-        <div class="col-1">
+      <section class="bento">
+        <h2 id="homebrew-bundle">{% include heading-icon.html name="clipboard" -%}<span>{{ t.pagecontent.bundle_title | remove: "📋" | strip }}</span></h2>
+        <div class="tile tile-6 tile-end tile-ale">
           <p>{{ t.pagecontent.bundle }}</p>
           <p>{{ t.pagecontent.bundle_types }}</p>
+          <div class="btn-group">
+            <a class="btn btn-secondary" href="https://docs.brew.sh/Brew-Bundle-and-Brewfile">{% include icon.html name="book" -%}<span>{{ t.pagecontent.doc.documentation }}</span></a>
+          </div>
         </div>
-        <div class="col-2">
+        <div class="tile tile-6 tile-terminal">
 {% highlight bash -%}
 $ cat Brewfile
 brew "ffmpeg"
@@ -134,60 +153,90 @@ Installing firefox
     </li>
 
     <li>
-      <section class="group row donate-section">
-        <h2 id="donate">{{ t.pagecontent.doc.donate }}</h2>
-        <div>
-          {% include donate.html doc=t.pagecontent.doc -%}
+      <section class="bento">
+        <div class="tile tile-12 tile-copper tile-inline">
+          <div>
+            <h2 id="donate">{% include heading-icon.html name="heart" -%}<span>{{ t.pagecontent.doc.donate | remove: "💸" | strip }}</span></h2>
+            {% include donate.html doc=t.pagecontent.doc -%}
+            <div class="btn-group">
+              <a class="btn btn-primary" href="https://github.com/sponsors/Homebrew">{% include icon.html name="heart" -%}<span>GitHub Sponsors</span></a>
+              <a class="btn btn-secondary" href="https://opencollective.com/homebrew">{% include icon.html name="opencollective" -%}<span>Open Collective</span></a>
+              <a class="btn btn-secondary" href="https://www.patreon.com/homebrew">{% include icon.html name="patreon" -%}<span>Patreon</span></a>
+            </div>
+          </div>
+          {% include art.html name="jar" -%}
         </div>
       </section>
     </li>
 
     <li>
-      <section class="group row docs-section">
-        <h2 id="resources">{% if t.pagecontent.doc.resources %}{{ t.pagecontent.doc.resources }}{% else %}{{ t.pagecontent.doc.further }}{% endif %}</h2>
-        <div class="docs-grid">
-          <article class="doc-card">
+      <section class="bento">
+        <h2 id="resources">{% include heading-icon.html name="books" -%}<span>{{ t.pagecontent.doc.resources | default: t.pagecontent.doc.further | remove: "📚" | strip }}</span></h2>
+          <article class="tile tile-7 doc-card tile-foam">
+            {% include art.html name="manual" -%}
             <h3>{{ t.pagecontent.doc.documentation }}</h3>
             <p>{{ t.pagecontent.doc.man }}</p>
             {% if t.pagecontent.doc.further_summary -%}
               <p>{{ t.pagecontent.doc.further_summary }}</p>
             {% endif -%}
+            <div class="btn-group">
+              <a class="btn btn-primary" href="https://docs.brew.sh/"><span>docs.brew.sh</span></a>
+              <a class="btn btn-secondary" href="https://docs.brew.sh/FAQ"><span>FAQ</span></a>
+            </div>
           </article>
-          <article class="doc-card">
+          <article class="tile tile-5 doc-card tile-ale">
+            {% include art.html name="news" -%}
             <h3 id="homebrew-blog">{{ t.pagecontent.doc.blog }}</h3>
             {% if t.pagecontent.doc.blog_summary -%}
               <p>{{ t.pagecontent.doc.blog_summary }}</p>
             {% endif -%}
-            {% assign latest_post = site.posts.first -%}
-            {% if latest_post -%}
-              <p class="latest-post"><span>{{ t.pagecontent.doc.blog_latest_post }}</span><a href="{{ latest_post.url | relative_url }}">Homebrew {{ latest_post.title }}</a></p>
-            {% endif -%}
+            <div class="btn-group">
+              {% if latest_post -%}
+                <a class="btn btn-secondary" href="{{ latest_post.url | relative_url }}" title="{{ t.pagecontent.doc.blog_latest_post }}"><span>Homebrew {{ latest_post.title }}</span></a>
+              {% endif -%}
+            </div>
           </article>
-          <article class="doc-card">
+          <article class="tile tile-4 doc-card">
+            {% include art.html name="chat" -%}
             <h3 id="homebrew-community">{{ t.pagecontent.doc.community }}</h3>
             {% if t.pagecontent.doc.community_summary -%}
               <p>{{ t.pagecontent.doc.community_summary }}</p>
             {% endif -%}
+            <div class="btn-group">
+              <a class="btn btn-secondary" href="https://github.com/orgs/Homebrew/discussions"><span>GitHub Discussions</span></a>
+            </div>
           </article>
-          <article class="doc-card">
+          <article class="tile tile-4 doc-card tile-ale">
+            <div class="tile-names" aria-hidden="true"><span>ffmpeg</span><span>git</span><span>node</span><span>firefox</span><span>gh</span><span>uv</span><span>cmake</span><span>go</span><span>awscli</span><span>pipx</span><span>mise</span><span>yt-dlp</span></div>
             <h3 id="homebrew-packages">{{ t.pagecontent.doc.formulae }}</h3>
             {% if t.pagecontent.doc.formulae_summary -%}
               <p>{{ t.pagecontent.doc.formulae_summary }}</p>
             {% endif -%}
+            <div class="btn-group">
+              <a class="btn btn-secondary" href="https://formulae.brew.sh/"><span>formulae.brew.sh</span></a>
+            </div>
           </article>
-          <article class="doc-card">
+          <article class="tile tile-4 doc-card">
+            {% include art.html name="glasses" -%}
             <h3 id="analytics-data">{{ t.pagecontent.doc.analytics }}</h3>
             {% if t.pagecontent.doc.analytics_summary -%}
               <p>{{ t.pagecontent.doc.analytics_summary }}</p>
             {% endif -%}
+            <div class="btn-group">
+              <a class="btn btn-secondary" href="https://formulae.brew.sh/analytics/"><span>{{ t.pagecontent.doc.analytics }}</span></a>
+            </div>
           </article>
-          <article class="doc-card">
+          <article class="tile tile-12 tile-inline doc-card">
             <h3 id="homebrew-social">{{ t.pagecontent.doc.social }}</h3>
             {% if t.pagecontent.doc.social_summary -%}
               <p>{{ t.pagecontent.doc.social_summary }}</p>
             {% endif -%}
+            <div class="btn-group">
+              <a class="btn btn-secondary" href="https://fosstodon.org/@homebrew">{% include icon.html name="mastodon" -%}<span>Mastodon</span></a>
+              <a class="btn btn-secondary" href="https://bsky.app/profile/brew.sh">{% include icon.html name="bluesky" -%}<span>Bluesky</span></a>
+              <a class="btn btn-secondary" href="https://x.com/MacHomebrew" title="X (Twitter)" aria-label="X (Twitter)">{% include icon.html name="x" -%}</a>
+            </div>
           </article>
-        </div>
       </section>
     </li>
 

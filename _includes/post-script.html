@@ -1,0 +1,59 @@
+<script>
+  (() => {
+    const content = document.querySelector(".post .postcontent")
+
+    // Stacked tables on small screens name each value after its column.
+    content.querySelectorAll("table").forEach((table) => {
+      const names = [...table.querySelectorAll("thead th")].map((cell) => cell.textContent.trim())
+      if (!names.length) return
+      table.classList.add("has-labels")
+      table.querySelectorAll("tbody tr").forEach((row) => {
+        [...row.cells].forEach((cell, index) => cell.dataset.label = names[index] || "")
+      })
+    })
+
+    const headings = [...content.children].filter((element) => /^H[2-4]$/.test(element.tagName) && element.id)
+    if (headings.length < 3) return
+
+    const toc = document.querySelector(".post-toc")
+    const top = Math.min(...headings.map((heading) => Number(heading.tagName[1])))
+    const links = headings.map((heading) => {
+      const item = document.createElement("li")
+      const link = document.createElement("a")
+      link.href = `#${heading.id}`
+      link.textContent = heading.textContent.replace(/^[\p{Extended_Pictographic}\u{FE0F}\u{200D}\s]+/u, "")
+      if (Number(heading.tagName[1]) > top) item.className = "nested"
+      item.append(link)
+      toc.querySelector("ul").append(item)
+      return link
+    })
+    toc.hidden = false
+    toc.parentElement.classList.add("has-toc")
+
+    // The written contents list repeats the one in the sidebar.
+    const written = document.getElementById("markdown-toc")
+    if (written) {
+      written.classList.add("written-toc")
+      if (/^contents$/i.test(written.previousElementSibling?.textContent.trim())) written.previousElementSibling.classList.add("written-toc")
+    }
+
+    let current
+    const mark = () => {
+      const passed = headings.filter((heading) => heading.getBoundingClientRect().top < 140).length
+      const link = links[Math.max(passed - 1, 0)]
+      if (link === current) return
+      current?.removeAttribute("aria-current")
+      current = link
+      current.setAttribute("aria-current", "true")
+      const { offsetTop, offsetHeight } = current
+      if (offsetTop < toc.scrollTop || offsetTop + offsetHeight > toc.scrollTop + toc.clientHeight) toc.scrollTop = offsetTop - toc.clientHeight / 2
+    }
+    let waiting = false
+    addEventListener("scroll", () => {
+      if (waiting) return
+      waiting = true
+      requestAnimationFrame(() => { waiting = false; mark() })
+    }, { passive: true })
+    mark()
+  })()
+</script>

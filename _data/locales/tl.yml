@@ -87,7 +87,7 @@ tl:
     foot:
       code: Homebrew was originally created by <a href="https://mxcl.dev/">Max Howell</a>.
       page: Website by <a href="https://mikemcquaid.com">Mike McQuaid</a>, <a href="https://exomel.com/">Rémi
-        Prévost</a> and <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>.
+        Prévost</a>, <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a> and <a href="https://yan.ad">Yanuar</a>.
       maintainers: Homebrew is run by the volunteer Homebrew maintainers and contributors.
     formulae_title: "\U0001F4E6 Homebrew Packages"
     formulae: <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Formulae</a>

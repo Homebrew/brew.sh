@@ -37,7 +37,7 @@ ja:
       analytics_summary: 匿名化されたインストール・ビルド・OSの利用状況データは<a href="https://formulae.brew.sh/analytics/">formulae.brew.sh/analytics</a>でご覧いただけます。Homebrewが<a href="https://docs.brew.sh/Analytics">匿名分析</a>をどのように使っているかも確認できます。
     foot:
       code: Homebrewはもともと<a href="https://mxcl.dev/">Max Howell</a>によって作られました。
-      page: ウェブサイトは<a href="https://mikemcquaid.com">Mike McQuaid</a>、<a href="https://exomel.com/">Rémi Prévost</a>、<a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>によるものです。
+      page: ウェブサイトは<a href="https://mikemcquaid.com">Mike McQuaid</a>、<a href="https://exomel.com/">Rémi Prévost</a>、<a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>、<a href="https://yan.ad">Yanuar</a>によるものです。
       translation: 翻訳：<a href="https://www.okuryu.com">Ryuichi Okumura</a> / <a href="https://ibutya.com">Yukishiro</a>.
       maintainers: Homebrewはボランティアのメンテナーとコントリビューターによって運営されています。
     formulae_title: "📦 Homebrewパッケージ"

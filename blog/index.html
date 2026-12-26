@@ -3,21 +3,84 @@ title: Blog
 layout: base
 ---
 
+{%- comment -%} Release posts are titled with their version, such as 7.0.0. {%- endcomment -%}
 <section id="blog">
-<h2>Blog</h2>
-<ul class="posts">
-  {% for post in site.posts -%}
-    <li>
-      <a href="{{ post.url }}" title="{{ post.title }}">
-        <h2>{{ post.title }}</h2>
-        <h3>{{ post.date | date_to_string }}</h3>
-      </a>
-      <div class="postcontent">{{ post.excerpt }}</div>
-      <br>
-      <div class="clearboth"></div>
-    </li>
+  <header class="blog-header">
+    <h2>Blog</h2>
+    <a class="blog-feed" href="{{ site.feed.path | relative_url }}">{% include icon.html name="rss" -%}<span>RSS</span></a>
+  </header>
+
+  <div class="blog-controls">
+    <div class="blog-filter" role="group" aria-label="Filter posts" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+      <button type="button" data-filter="article" aria-pressed="false">Articles</button>
+      <button type="button" data-filter="release" aria-pressed="false">Releases</button>
+    </div>
+    <input id="blog-search" type="search" placeholder="Search titles and summaries" aria-label="Search titles and summaries" autocomplete="off" hidden>
+    <p id="blog-count" role="status">{{ site.posts.size }} posts</p>
+  </div>
+
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+  {% for year in years -%}
+    <section class="blog-year" aria-labelledby="year-{{ year.name }}">
+      <h3 id="year-{{ year.name }}">{{ year.name }}</h3>
+      <ul>
+        {% for post in year.items -%}
+          {% assign parts = post.title | split: "." -%}
+          <li data-kind="{% if parts.size == 3 %}release{% else %}article{% endif %}">
+            <a href="{{ post.url | relative_url }}">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
+              <span class="blog-post">
+                <span class="blog-title"><strong>{% if parts.size == 3 %}Homebrew {% endif %}{{ post.title }}</strong>{% if parts.size == 3 %}<span class="blog-tag">Release</span>{% endif %}</span>
+                <span class="blog-excerpt">{{ post.excerpt | strip_html | normalize_whitespace }}</span>
+                <span class="blog-author">{{ post.author }}</span>
+              </span>
+            </a>
+          </li>
+        {% endfor -%}
+      </ul>
+    </section>
   {% endfor -%}
-</ul>
+  <p id="blog-empty" hidden>No posts match.</p>
 </section>
 
 {%- include newsletter.html -%}
+
+<script>
+  (() => {
+    const group = document.querySelector(".blog-filter")
+    const search = document.getElementById("blog-search")
+    const buttons = [...group.querySelectorAll("button")]
+    const years = [...document.querySelectorAll(".blog-year")]
+    let kind = "all"
+
+    const update = () => {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean)
+      let count = 0
+
+      years.forEach((year) => {
+        let visible = 0
+        year.querySelectorAll("li").forEach((post) => {
+          const text = post.textContent.toLowerCase()
+          const matches = (kind === "all" || post.dataset.kind === kind) && words.every((word) => text.includes(word))
+          post.hidden = !matches
+          if (matches) visible += 1
+        })
+        year.hidden = visible === 0
+        count += visible
+      })
+
+      document.getElementById("blog-count").textContent = `${count} ${count === 1 ? "post" : "posts"}`
+      document.getElementById("blog-empty").hidden = count > 0
+    }
+
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      kind = button.dataset.filter
+      buttons.forEach((other) => other.setAttribute("aria-pressed", other === button))
+      update()
+    }))
+    search.addEventListener("input", update)
+    group.hidden = search.hidden = false
+    update()
+  })()
+</script>

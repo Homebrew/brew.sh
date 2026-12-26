@@ -83,61 +83,14 @@ algolia:
     {% endif -%}
   </head>
   <body>
-    <div id="wrap">
-      <header id="header"{% if page.header-class %} class="{{ page.header-class }}"{% endif %}>
-        <div id="brand">
-          {% if page.logo -%}
-            <img alt="{{ page.title }} logo" src="{{ page.logo | relative_url }}" width="128" height="128">
-          {% elsif site.logo -%}
-            <img alt="{{ site.title }} logo" src="{{ site.logo | relative_url }}" width="128" height="128">
-          {% else -%}
-            <img alt="Homebrew logo" src="{{ "/assets/img/homebrew.svg" | relative_url }}" width="128" height="128">
-          {% endif -%}
-          <h1><a href="{{ site.baseurl }}/">{{ site.title }}</a></h1>
-        </div>
-        {% if t.subtitle -%}
-          <p id="subtitle"><strong>{{ t.subtitle }}</strong></p>
-        {% endif -%}
-        {% if t.pagecontent.install.supported -%}
-          <p class="support-note header-support">{{ t.pagecontent.install.supported | replace: "__MACOS_MINIMUM__", site.data.macos.oldest_supported }}</p>
-        {% endif -%}
-        <div id="header-controls">
-          <div id="search-container"></div>
-
-          {% if page.lang -%}
-            {% if t.pagecontent.language -%}
-              {% assign language_text = t.pagecontent.language -%}
-            {% else -%}
-              {% assign language_text = site.data.locales.en.en.pagecontent.language -%}
-            {% endif -%}
-            <label class="hidden" for="language">{{ language_text }}</label>
-            <select id="language" name="language" title="{{ language_text }}" aria-label="{{ language_text }}" onchange="loadLanguage(this.options[this.selectedIndex].value)">
-              {% for locale in locales -%}
-                {% assign lang = locale[0] -%}
-                {% assign locale_name = locale[1][lang].locale_name -%}
-                {% if page.lang == lang -%}
-                  <option value="{{ lang }}" selected="selected">{{ locale_name }}</option>
-                {% else -%}
-                  <option value="{{ lang }}">{{ locale_name }}</option>
-                {% endif -%}
-              {% endfor -%}
-            </select>
-          {% endif -%}
-        </div>
-        </header>
-
-      <main> 
-        {% comment -%}
-          This is primarily intended to remove the trailing slash from the
-          self-closing `img` tags that result from rendered Markdown text.
-        {% endcomment -%}
-        {% capture rendered_content -%}
-          {{ content }}
-        {% endcapture -%}
-        {{ rendered_content | replace: " />", ">" | replace: "/>", ">" -}}
-      </main>
-    </div>
-
+    {% comment -%}
+      Other Homebrew sites share this layout, so link back to brew.sh from them.
+    {% endcomment -%}
+    {% assign home_url = site.baseurl -%}
+    {% if site.github.repository_nwo != "Homebrew/brew.sh" -%}
+      {% assign home_url = "https://brew.sh" -%}
+    {% endif -%}
+    {% assign nav_doc = t.pagecontent.doc | default: site.data.locales.en.en.pagecontent.doc -%}
     {% if site.forkme_nwo -%}
       {% assign forkme_url = "https://github.com/" |
                              append: site.forkme_nwo -%}
@@ -152,20 +105,174 @@ algolia:
     {% else -%}
       {% assign forkme_url = "https://github.com/Homebrew/brew" -%}
     {% endif -%}
+    <header id="header"{% if page.header-class %} class="{{ page.header-class }}"{% endif %}>
+      <div id="navbar">
+        <a id="brand" href="{{ site.baseurl }}/{% if page.lang and page.lang != "en" %}{{ page.lang }}/{% endif %}">
+          {% if page.logo -%}
+            <img alt="{{ page.title }} logo" src="{{ page.logo | relative_url }}" width="32" height="32">
+          {% elsif site.logo -%}
+            <img alt="{{ site.title }} logo" src="{{ site.logo | relative_url }}" width="32" height="32">
+          {% else -%}
+            <img alt="Homebrew logo" src="{{ "/assets/img/homebrew.svg" | relative_url }}" width="32" height="32">
+          {% endif -%}
+          {% if t.subtitle -%}
+            <span>{{ site.title }}</span>
+          {% else -%}
+            <h1>{{ site.title }}</h1>
+          {% endif -%}
+        </a>
+        <div id="search-container"></div>
+        {% if nav_doc -%}
+          <nav class="nav-links" aria-label="{{ site.title }}">
+            <a href="https://docs.brew.sh/">{{ nav_doc.documentation }}</a>
+            <a href="https://formulae.brew.sh/">{{ nav_doc.formulae | remove_first: "Homebrew " }}</a>
+            <a href="{{ home_url }}/blog/">{{ nav_doc.blog | remove_first: "Homebrew " }}</a>
+          </nav>
+        {% endif -%}
+        <div id="header-controls">
+          {% if page.lang -%}
+            {% if t.pagecontent.language -%}
+              {% assign language_text = t.pagecontent.language -%}
+            {% else -%}
+              {% assign language_text = site.data.locales.en.en.pagecontent.language -%}
+            {% endif -%}
+            <details id="language">
+              <summary title="{{ language_text }}">
+                <span class="hidden-visually">{{ language_text }}: {{ t.locale_name }}</span>
+                <span class="flag" aria-hidden="true">{{ site.data.flags[page.lang] }}</span>
+              </summary>
+              <nav aria-label="{{ language_text }}">
+                {% for locale in locales -%}
+                  {% assign lang = locale[0] -%}
+                  {% if lang == "en" -%}
+                    {% assign locale_url = "/" -%}
+                  {% else -%}
+                    {% assign locale_url = lang | prepend: "/" | append: "/" -%}
+                  {% endif -%}
+                  <a href="{{ locale_url | relative_url }}" lang="{{ lang }}" hreflang="{{ lang }}"{% if page.lang == lang %} aria-current="page"{% endif %}><span class="flag" aria-hidden="true">{{ site.data.flags[lang] }}</span><bdi>{{ locale[1][lang].locale_name }}</bdi></a>
+                {% endfor -%}
+              </nav>
+            </details>
+          {% endif -%}
+          {% if nav_doc -%}
+            <a class="nav-icon nav-donate" href="{{ home_url }}/donate/" title="{{ nav_doc.donate | remove: "💸" | strip | escape }}" aria-label="{{ nav_doc.donate | remove: "💸" | strip | escape }}">{% include icon.html name="heart" -%}</a>
+          {% endif -%}
+          <a class="nav-icon" id="forkme" href="{{ forkme_url }}" title="GitHub" aria-label="GitHub">{% include icon.html name="github" -%}</a>
+          {% if nav_doc -%}
+            <details id="nav-menu">
+              <summary class="nav-icon" aria-label="Menu">{% include icon.html name="menu" -%}</summary>
+              <nav aria-label="Menu">
+            <a href="https://docs.brew.sh/">{{ nav_doc.documentation }}</a>
+            <a href="https://formulae.brew.sh/">{{ nav_doc.formulae | remove_first: "Homebrew " }}</a>
+            <a href="{{ home_url }}/blog/">{{ nav_doc.blog | remove_first: "Homebrew " }}</a>
+              </nav>
+            </details>
+          {% endif -%}
+        </div>
+      </div>
+    </header>
 
-    <aside>
-      <a href="{{ forkme_url }}">
-        <img id="forkme" src="{{ "/assets/img/forkme_right_gray_6d6d6d.svg" | relative_url }}" alt="Fork me on GitHub">
-      </a>
-    </aside>
+    <div id="wrap">
+      <main> 
+        {% comment -%}
+          This is primarily intended to remove the trailing slash from the
+          self-closing `img` tags that result from rendered Markdown text.
+        {% endcomment -%}
+        {% capture rendered_content -%}
+          {{ content }}
+        {% endcapture -%}
+        {{ rendered_content | replace: " />", ">" | replace: "/>", ">" -}}
+      </main>
+    </div>
+
+    <template id="copy-icons">{% include icon.html name="copy" -%}{% include icon.html name="check" -%}</template>
+    <div class="hidden-visually" id="copy-status" role="status"></div>
+
     <script>
-      function loadLanguage(lang) {
-        if (lang === {{ page.lang | jsonify }}) {
-          return;
-        } else if (lang === 'en') {
-          window.location.assign('/');
-        } else {
-          window.location.assign('/' + lang);
+      function setupMenus() {
+        for (const menu of document.querySelectorAll('#header details')) {
+          const summary = menu.querySelector('summary');
+          const list = menu.querySelector('nav');
+          const items = [...list.querySelectorAll('a')];
+          let typed = '';
+          let typedTimer;
+
+          const close = () => {
+            menu.open = false;
+            summary.focus();
+          };
+          const openAndFocus = () => {
+            menu.open = true;
+            (list.querySelector('[aria-current]') || items[0]).focus();
+          };
+          const normalise = (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+          const focusTyped = (key) => {
+            clearTimeout(typedTimer);
+            typedTimer = setTimeout(() => typed = '', 700);
+            typed += normalise(key);
+            const start = items.indexOf(document.activeElement) + (typed.length === 1 ? 1 : 0);
+            const ordered = [...items.slice(start), ...items.slice(0, start)];
+            const name = (item) => normalise((item.querySelector('bdi') || item).textContent.trim());
+            const match = ordered.find((item) => name(item).startsWith(typed)) ||
+                          ordered.find((item) => item.hreflang.startsWith(typed));
+            if (match) match.focus();
+          };
+
+          document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target)) menu.open = false;
+          });
+          menu.addEventListener('focusout', (event) => {
+            if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+          });
+          // Keyboard activation (Enter or Space) reports a click count of zero.
+          summary.addEventListener('click', (event) => {
+            if (event.detail === 0 && !menu.open) {
+              event.preventDefault();
+              openAndFocus();
+            }
+          });
+          menu.addEventListener('keydown', (event) => {
+            if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+            if (event.key === 'Escape' && menu.open) {
+              event.preventDefault();
+              close();
+              return;
+            }
+
+            const index = items.indexOf(document.activeElement);
+            if (index === -1) {
+              if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                openAndFocus();
+              }
+              return;
+            }
+
+            const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+            const forward = document.dir === 'rtl' ? -1 : 1;
+            const target = {
+              ArrowDown: index + columns,
+              ArrowUp: index - columns,
+              ArrowRight: index + forward,
+              ArrowLeft: index - forward,
+              Home: 0,
+              End: items.length - 1,
+            }[event.key];
+
+            if (target !== undefined) {
+              event.preventDefault();
+              if (target < 0 && event.key === 'ArrowUp') {
+                summary.focus();
+              } else if (items[target]) {
+                items[target].focus();
+              }
+            } else if (event.key.length === 1 && event.key !== ' ') {
+              event.preventDefault();
+              event.stopPropagation();
+              focusTyped(event.key);
+            }
+          });
         }
       }
 
@@ -185,35 +292,58 @@ algolia:
           { searchParameters: { facetFilters: ['site:' + site] } },
           { initialQuery: new URLSearchParams(window.location.search).get('search') },
           { placeholder: "{% if t.pagecontent.search %}{{ t.pagecontent.search }}{% else %}Search{% endif %} {% if page.search_name %}{{ page.search_name }}{% else %}Homebrew{% endif %}" },
+          { translations: { button: { buttonText: "{% if t.pagecontent.search %}{{ t.pagecontent.search }}{% else %}Search{% endif %} {% if page.search_name %}{{ page.search_name }}{% else %}Homebrew{% endif %}", buttonAriaLabel: "{% if t.pagecontent.search %}{{ t.pagecontent.search }}{% else %}Search{% endif %} {% if page.search_name %}{{ page.search_name }}{% else %}Homebrew{% endif %}" } } },
           {{ layout.algolia | jsonify }}
         ));
       };
 
-      async function setupCopyables() {
-        if (navigator.clipboard) {
-          for (const element of document.getElementsByClassName('copyable')) {
-            let text = element.innerText.trim();
-            if (text.startsWith('$')) {
-              text = text.slice(1).trimStart();
-            }
+      // Every code block gets the same copy button. In a terminal session only
+      // the commands are copied, without their prompts or output.
+      function setupCopyables() {
+        if (!navigator.clipboard) return;
 
+        const icons = document.getElementById('copy-icons');
+        const status = document.getElementById('copy-status');
+        for (const element of document.querySelectorAll('.copyable, pre')) {
+          if (element.matches('.copyable pre')) continue;
 
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = '⧉';
-            button.setAttribute('aria-label', 'Copy to clipboard');
-            button.onclick = () => {
-              navigator.clipboard.writeText(text);
-              button.textContent = '✓';
-              setTimeout(() => button.textContent = '⧉', 1000);
-            }
-            element.appendChild(button);
+          const pre = element.matches('pre') ? element : element.querySelector('pre');
+          let holder = pre ? pre.closest('.highlight:not(pre)') : element;
+          if (!holder) {
+            holder = document.createElement('div');
+            holder.className = 'highlight';
+            pre.replaceWith(holder);
+            holder.append(pre);
           }
+
+          const source = (pre || element).textContent.trim();
+          const commands = [...source.matchAll(/^\$ ((?:.*\\\n)*.*)$/gm)].map((match) => match[1]);
+          const text = commands.length ? commands.join('\n') : source;
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'copy-button';
+          button.title = 'Copy';
+          button.setAttribute('aria-label', 'Copy to clipboard');
+          button.append(icons.content.cloneNode(true));
+          let reset;
+          button.addEventListener('click', async () => {
+            await navigator.clipboard.writeText(text);
+            button.classList.add('copied');
+            status.textContent = 'Copied';
+            clearTimeout(reset);
+            reset = setTimeout(() => {
+              button.classList.remove('copied');
+              status.textContent = '';
+            }, 1500);
+          });
+          holder.append(button);
         }
       }
 
       window.addEventListener("DOMContentLoaded", function() {
         setupCopyables();
+        setupMenus();
       });
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/5.0.0/anchor.min.js" 

@@ -56,8 +56,7 @@ zh-cn:
         编译及操作系统使用情况统计数据。了解 Homebrew 如何使用<a href="https://docs.brew.sh/Analytics">匿名统计数据</a>。
     foot:
       code: Homebrew 最初由 <a href="https://mxcl.dev/">Max Howell</a> 创建。
-      page: 网站由 <a href="https://mikemcquaid.com">Mike McQuaid</a>、<a href="https://exomel.com/">Rémi Prévost</a>
-        和 <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a> 制作。
+      page: 网站由 <a href="https://mikemcquaid.com">Mike McQuaid</a>、<a href="https://exomel.com/">Rémi Prévost</a>、<a href="https://cargocollective.com/danilalo">Danielle Lalonde</a> 和 <a href="https://yan.ad">Yanuar</a> 制作。
       maintainers: Homebrew 由志愿维护者和贡献者共同运营。
     formulae_title: "\U0001F4E6 Homebrew 软件包"
     formulae: <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Formula</a>

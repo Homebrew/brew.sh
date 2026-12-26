@@ -1,33 +1,49 @@
 ---
 layout: base
 ---
-<article id="post">
-  <h2>{{ page.title }}</h2>
-  <h3>{{ page.date | date_to_long_string }}</h3>
-  <h3 class="author"><a href="https://github.com/{{ page.author }}"><img class="avatar" src="https://github.com/{{ page.author }}.png?size=80" alt="" width="40" height="40">{{ page.author }}</a></h3>
-  <div class="postcontent singlepostcontent">
-    {{ content }}
+{%- assign title_parts = page.title | split: "." -%}
+{%- assign minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+<article id="post" class="post">
+  <header class="post-header">
+    <a class="post-back" href="{{ '/blog/' | relative_url }}">{% include icon.html name="arrow" -%}<span>Blog</span></a>
+    <h2>{% if title_parts.size == 3 %}Homebrew {% endif %}{{ page.title }}</h2>
+    <p class="post-byline">
+      <a href="https://github.com/{{ page.author }}"><img class="avatar" src="https://github.com/{{ page.author }}.png?size=80" alt="" width="32" height="32">{{ page.author }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_long_string }}</time>
+      <span>{{ minutes }} min read</span>
+    </p>
+  </header>
 
-    <div class="bottomborder"></div>
-
-    <div id="latest-posts">
-      <h3>Latest Posts</h3>
-      <ul>
-        {% for post in site.posts limit:5 %}
-
-        {% if page.url == post.url %}
-        {% continue %}
-        {% endif %}
-
-        <li>
-          <a href="{{ post.url | absolute_url }}">{{ post.title }}</a>
-          <span>{{ post.date | date_to_string }}</span>
-          <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
-        </li>
-        {% endfor %}
-      </ul>
+  <div class="post-body">
+    <div class="postcontent singlepostcontent">
+      {{ content }}
     </div>
-
-    {%- include newsletter.html -%}
+    <nav class="post-toc" aria-labelledby="post-toc-title" hidden>
+      <h3 id="post-toc-title">On this page</h3>
+      <ul></ul>
+    </nav>
   </div>
+
+  <section id="latest-posts">
+    <h3>Latest Posts</h3>
+    <ul>
+      {% for post in site.posts limit:5 %}
+
+      {% if page.url == post.url %}
+      {% continue %}
+      {% endif %}
+
+      {% assign parts = post.title | split: "." -%}
+      <li>
+        <a href="{{ post.url | absolute_url }}">{% if parts.size == 3 %}Homebrew {% endif %}{{ post.title }}</a>
+        <span>{{ post.date | date_to_string }}</span>
+        <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {%- include newsletter.html -%}
 </article>
+
+{%- include post-script.html -%}
