@@ -38,7 +38,7 @@ ja:
     foot:
       code: Homebrewはもともと<a href="https://mxcl.dev/">Max Howell</a>によって作られました。
       page: ウェブサイトは<a href="https://mikemcquaid.com">Mike McQuaid</a>、<a href="https://exomel.com/">Rémi Prévost</a>、<a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>によるものです。
-      translation: 翻訳：<a href="https://www.okuryu.com">Ryuichi Okumura</a> / <a href="https://ibutya.com">Yukishiro</a>.
+      translation: 翻訳：<a href="https://www.okuryu.com">Ryuichi Okumura</a> / <a href="https://github.com/yksr-melt">Yukishiro</a>.
       maintainers: Homebrewはボランティアのメンテナーとコントリビューターによって運営されています。
     formulae_title: "📦 Homebrewパッケージ"
     formulae: <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">Formulae</a>は、アップストリームのソースコードからコマンドラインツール、ライブラリ、サービスをビルドするパッケージ定義です。

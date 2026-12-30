@@ -29,6 +29,7 @@ jobs:
         uses: Homebrew/actions/setup-ruby@adc387859055a3361ce97cd8b835d79563269a3f # 2026.12.21.1
         with:
           setup-homebrew: true
+          portable-ruby: true
           bundler-cache: true
 
       - name: Check out macOS support constants
