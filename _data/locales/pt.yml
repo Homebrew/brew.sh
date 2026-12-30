@@ -92,7 +92,7 @@ pt:
       page: Sítio Web por <a href="https://mikemcquaid.com">Mike McQuaid</a>, <a href="https://exomel.com/">Rémi
         Prévost</a> e <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>.
       translation: Traduzido por <a href="https://github.com/hugok79">Hugo Carvalho</a>,
-        <a href=https://github.com/65hz>Inácio Matias</a> e <a href="https://github.com/ayyYoSam">ayyYoSam</a>.
+       <a href=https://github.com/65hz>Inácio Matias</a> e <a href="https://github.com/ayyYoSam">ayyYoSam</a>.
       maintainers: O Homebrew é gerido pelos seus responsáveis e contribuidores voluntários.
     formulae_title: "\U0001F4E6 Pacotes do Homebrew"
     formulae: As <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">fórmulas</a>
@@ -123,7 +123,8 @@ pt:
       e, em seguida, saiba como <a href="https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap">criar
       e manter um tap</a>.
     bundle_title: "\U0001F4CB Homebrew Bundle"
-    bundle: O <a href="https://docs.brew.sh/Brew-Bundle-and-Brewfile">Homebrew Bundle</a>
+    bundle: >-
+      O <a href="https://docs.brew.sh/Brew-Bundle-and-Brewfile">Homebrew Bundle</a>
       é declarativo: utiliza um <code>Brewfile</code> para descrever o estado que
       pretende. Execute <code>brew bundle</code> para instalar dependências em falta,
       atualizar as desatualizadas e manter a configuração de projetos ou máquinas
