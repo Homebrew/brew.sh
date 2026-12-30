@@ -91,7 +91,8 @@ pt:
       code: O Homebrew foi originalmente criado por <a href="https://mxcl.dev/">Max Howell</a>.
       page: Sítio Web por <a href="https://mikemcquaid.com">Mike McQuaid</a>, <a href="https://exomel.com/">Rémi
         Prévost</a> e <a href="https://cargocollective.com/danilalo">Danielle Lalonde</a>.
-      translation: Traduzido por <a href="https://github.com/ayyYoSam">ayyYoSam</a>.
+      translation: Traduzido por <a href="https://github.com/hugok79">Hugo Carvalho</a>,
+        <a href=https://github.com/65hz>Inácio Matias</a> e <a href="https://github.com/ayyYoSam">ayyYoSam</a>.
       maintainers: O Homebrew é gerido pelos seus responsáveis e contribuidores voluntários.
     formulae_title: "\U0001F4E6 Pacotes do Homebrew"
     formulae: As <a href="https://docs.brew.sh/Formula-Cookbook#homebrew-terminology">fórmulas</a>
